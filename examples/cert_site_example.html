@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>식품품질관리 취업 로드맵 & 활동 대시보드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', system-ui, sans-serif;
+    }
+    .tab-panel {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 transition-colors duration-200">
+  <!-- 상단 내비게이션 & 테마 토글 -->
+  <header class="sticky top-0 z-30 border-b border-stone-200/80 dark:border-stone-800/80 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          QC
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 truncate">
+            수원농생명과학고 · 식품생명과학과 2학년
+          </p>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
+            식품품질관리(QC/QA) 취업 준비 허브
+          </h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          졸업 후 바로 취업 목표
+        </span>
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="화면 테마 전환"
+          class="p-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-sm font-medium transition"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 탭 메뉴 -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2.5 pt-1" aria-label="주요 섹션 이동">
+      <button type="button" data-tab="overview" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm">
+        자격증 &amp; 6개월 계획
+      </button>
+      <button type="button" data-tab="gosi" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">
+        식품가공기능사 가이드
+      </button>
+      <button type="button" data-tab="roadmap" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">
+        준비 타임라인 &amp; 필터
+      </button>
+      <button type="button" data-tab="studio" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800">
+        실습·면접 노트 스튜디오
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <!-- 히어로 / 학생 프로필 요약 -->
+    <section class="rounded-3xl bg-gradient-to-br from-emerald-700 via-emerald-800 to-stone-900 text-white p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-sm">
+              관심 직무: 식품품질관리(QC/QA)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-300/20 text-amber-200 border border-amber-300/30">
+              보유 자격: 제과기능사 · ITQ
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+            수원농생명과학고 식품생명과학과 2학년,<br class="hidden sm:inline" />
+            현장형 식품품질관리 전문가를 향한 단계별 로드맵
+          </h2>
+          <p class="text-sm sm:text-base text-emerald-100 leading-relaxed">
+            제과기능사와 ITQ로 만든 기초 위에 <strong>식품가공기능사</strong>를 더해 전공 경쟁력을 높이고,
+            향후 6개월 동안 자격증 취득·데이터 정리·HACCP 및 현장실습 준비를 차근차근 이어갑니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 shrink-0">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-4 border border-white/15">
+            <p class="text-xs text-emerald-200">핵심 목표 자격</p>
+            <p class="text-lg font-bold mt-0.5">★ 식품가공기능사</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-4 border border-white/15">
+            <p class="text-xs text-emerald-200">우대 핵심 자격</p>
+            <p class="text-sm sm:text-base font-bold mt-0.5">★ 위험물기능사 · ★ 컴활 2급</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 rounded-2xl bg-white/10 backdrop-blur-sm p-4 border border-white/15">
+            <p class="text-xs text-emerald-200">실천 체크리스트 진행률</p>
+            <p id="heroProgressText" class="text-lg font-bold mt-0.5">0% 완료</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 안내 배너 (동적 알림용, alert() 대체) -->
+    <div id="statusToast" class="hidden rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/80 text-emerald-900 dark:text-emerald-200 px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+      <span id="statusToastMsg"></span>
+      <button type="button" id="closeToastBtn" class="text-xs font-semibold underline">닫기</button>
+    </div>
+
+    <!-- 탭 1: 자격증 표 & 6개월 할 일 -->
+    <section id="panel-overview" class="tab-panel space-y-8">
+      <!-- 6개월 우선순위 3단계 -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 class="text-xl font-bold">앞으로 6개월 동안 할 일 (우선순위 3단계)</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400">식품 공장 품질관리 취업을 위해 순서대로 진행할 핵심 과제입니다.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+                1단계 · 1~3개월 차
+              </span>
+              <h4 class="text-lg font-bold">‘식품가공기능사’ 최우선 취득</h4>
+              <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                식품생명과학과 전공 수업과 가장 밀접하므로 최우선으로 준비합니다. 큐넷(Q-Net)에서 정기 기능사 시험 일정을 확인하고, 학교 실습실 장비와 기출문제를 활용해 필기·실기를 한 번에 통과하는 것을 목표로 합니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs text-stone-500 dark:text-stone-400">
+              확인 사이트: q-net.or.kr
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200">
+                2단계 · 3~5개월 차
+              </span>
+              <h4 class="text-lg font-bold">‘컴퓨터활용능력 2급’ 또는 ‘위험물기능사’ 취득</h4>
+              <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                품질관리팀은 원료 입고부터 출하까지 검사 수치를 엑셀로 기록합니다. 기존 ITQ와 연계해 <strong>컴퓨터활용능력 2급</strong>을 취득하면 데이터 실무를 어필할 수 있고, 중견 이상 식품 공장의 안전·공무 연계 직무를 노린다면 <strong>위험물기능사</strong>가 큰 가산점이 됩니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs text-stone-500 dark:text-stone-400">
+              컴활: license.korcham.net · 위험물: q-net.or.kr
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900 dark:text-sky-200">
+                3단계 · 5~6개월 차
+              </span>
+              <h4 class="text-lg font-bold">HACCP 기초 이해 &amp; 현장실습 기업 리스트업</h4>
+              <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                학교 취업지원부 선생님과 상담하며 경기 남부(수원·화성·평택·안성 등) 우수 식품 제조기업을 미리 조사합니다. <strong>HACCP 7원칙 12절차</strong> 기초를 익히고, 실험·실습 시간에 미생물 배지 실험이나 위생 점검을 했던 경험을 면접용 사례로 정리합니다.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-100 dark:border-stone-800 text-xs text-stone-500 dark:text-stone-400">
+              전공 실험·실습 포트폴리오 정리
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 자격증 비교 표 -->
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold">식품품질관리 직무 관련 자격증 정리</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400">
+              가장 중요한 핵심 자격증 3개(★)를 중심으로 중요도, 보유 현황, 공식 확인 사이트를 정리했습니다.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-cert-filter="all" class="cert-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900">
+              전체 (6)
+            </button>
+            <button type="button" data-cert-filter="star" class="cert-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700">
+              ★ 핵심만 보기 (3)
+            </button>
+            <button type="button" data-cert-filter="owned" class="cert-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700">
+              보유 중 (2)
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/70 text-stone-700 dark:text-stone-200">
+                <th class="py-3 px-3 font-bold rounded-tl-xl">자격증 이름</th>
+                <th class="py-3 px-3 font-bold min-w-[240px]">한 줄 설명</th>
+                <th class="py-3 px-3 font-bold whitespace-nowrap">중요도</th>
+                <th class="py-3 px-3 font-bold whitespace-nowrap">종류</th>
+                <th class="py-3 px-3 font-bold whitespace-nowrap">시행 기관</th>
+                <th class="py-3 px-3 font-bold whitespace-nowrap">고등학생 응시</th>
+                <th class="py-3 px-3 font-bold whitespace-nowrap">내 상태</th>
+                <th class="py-3 px-3 font-bold rounded-tr-xl whitespace-nowrap">확인 사이트</th>
+              </tr>
+            </thead>
+            <tbody id="certTableBody" class="divide-y divide-stone-100 dark:divide-stone-800"></tbody>
+          </table>
+        </div>
+
+        <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+          * 참고: 식품기사·식품산업기사는 전문대학 졸업(예정) 이상의 학력 또는 실무 경력이 필요하므로 고등학교 2학년 단계에서는 응시할 수 없습니다. 고졸 취업에서는 <strong>식품가공기능사</strong>가 가장 핵심입니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 탭 2: 식품가공기능사 상세 가이드 -->
+    <section id="panel-gosi" class="tab-panel hidden space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">1. 시험 과목</span>
+            <h3 class="text-xl font-bold mt-0.5">식품가공기능사 필기 및 실기 구성</h3>
+          </div>
+          <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            공식 사이트 (Q-Net) 열기 ↗
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/70">
+                <th class="py-3 px-3 font-bold">구분</th>
+                <th class="py-3 px-3 font-bold">과목</th>
+                <th class="py-3 px-3 font-bold min-w-[240px]">무엇을 보는지</th>
+                <th class="py-3 px-3 font-bold">시험 방식</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 dark:divide-stone-800">
+              <tr>
+                <td class="py-3 px-3 font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">필기</td>
+                <td class="py-3 px-3 font-medium whitespace-nowrap">1. 식품화학<br>2. 식품위생<br>3. 식품가공</td>
+                <td class="py-3 px-3 leading-relaxed">
+                  <strong>1. 식품화학:</strong> 탄수화물·단백질·지방 등 식품 성분의 특성과 변화<br>
+                  <strong>2. 식품위생:</strong> 식중독균, 식품첨가물, 위생관리(HACCP 기초), 관련 법규<br>
+                  <strong>3. 식품가공:</strong> 농·축·수산물 원료의 저장, 가공 공정, 살균·건조 원리
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">객관식 4지 택일형<br>(총 60문항 / 60분)</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-3 font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">실기</td>
+                <td class="py-3 px-3 font-medium whitespace-nowrap">식품가공 실무</td>
+                <td class="py-3 px-3 leading-relaxed">
+                  원료를 계량·전처리하여 두부·통조림·유제품·장류 등 지정된 가공품을 제조하고, 당도·산도·수분함량 등 품질 검사 수치를 측정·계산하는 실무 능력
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">작업형<br>(약 4시간)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400">
+          ※ 시험 일정, 응시료, 합격 기준 등 변동 가능 정보: 공식 사이트 확인 필요
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 2. 응시 자격과 서류 -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">2. 응시 자격과 서류</span>
+            <h3 class="text-lg font-bold mt-0.5">고등학생 응시 가능 여부 및 준비물</h3>
+          </div>
+          <ul class="space-y-3 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+            <li class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60">
+              <strong class="block text-stone-900 dark:text-white mb-1">고등학생 응시 가능 여부</strong>
+              제한 없이 <strong>응시 가능</strong>합니다. 기능사 등급은 학력·전공·연령 제한이 없어 고등학교 2학년 상태에서 바로 접수하고 응시할 수 있습니다.
+            </li>
+            <li class="p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800/60">
+              <strong class="block text-stone-900 dark:text-white mb-1">접수할 때 필요한 것</strong>
+              별도의 학력·경력 증빙 서류 제출은 필요 없으며, 큐넷(Q-Net) 본인 명의 회원가입, 규격에 맞는 증명사진 파일, 결제 수단이 필요합니다. 시험 당일에는 신분증(사진·생년월일·학교장 직인 포함 학생증 또는 청소년증·주민등록증·여권)과 수험표, 실기 시 개인 위생복·위생모·위생화 및 지참 준비물(세부 목록은 공식 사이트 확인 필요)을 챙겨야 합니다.
+            </li>
+          </ul>
+        </div>
+
+        <!-- 4. 관심 직무 도움 포인트 -->
+        <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">4. 식품품질관리 직무 연결</span>
+            <h3 class="text-lg font-bold mt-0.5">이 자격증이 내 관심 직무에 도움이 되는 이유</h3>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-sm text-emerald-950 dark:text-emerald-100 leading-relaxed space-y-2">
+              <p>원료의 이화학적 성질(수분·당도·산도)과 가공 공정 원리를 이해하고 있음을 객관적으로 증명해 현장 품질 검사 적응력을 보여줍니다.</p>
+              <p>식품위생과 위해요소 관리 기초 지식을 갖추었음을 나타내어, 입사 후 HACCP 공정 관리 및 위생 점검 업무에서 신뢰도를 높여 줍니다.</p>
+            </div>
+          </div>
+          <div class="text-xs text-stone-500 dark:text-stone-400 pt-2 border-t border-stone-100 dark:border-stone-800">
+            공식 확인 사이트: <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-emerald-700 dark:text-emerald-400">https://www.q-net.or.kr</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 단계별 공부 방법 -->
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">3. 공부 방법 (시험일 확인 후 역산)</span>
+          <h3 class="text-xl font-bold mt-0.5">필기 → 실기 순서 및 학교 수업·실습 연계 단계</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 mt-1">
+            큐넷에서 희망 회차의 시험 날짜를 먼저 확인한 뒤, 남은 일정에 맞춰 아래 4단계를 순서대로 배치하세요.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-1.5">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800">1단계 · 필기 개념</span>
+            <h4 class="font-bold text-base">전공 교과서 목차와 필기 3과목 매칭</h4>
+            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              식품화학·식품위생·식품가공 수업에서 배운 성분 변화, 식중독균, 살균·건조 원리를 필기 요약 노트에 묶습니다. 제과기능사 공부로 익힌 기초 원리는 복습 중심으로 빠르게 넘깁니다.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-1.5">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800">2단계 · 필기 기출</span>
+            <h4 class="font-bold text-base">과년도 기출문제 풀이 및 오답 이유 기록</h4>
+            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              기출문제를 풀며 정답만 외우지 않고 첨가물 사용 목적이나 미생물·공정 특징을 한 줄로 정리합니다. 이 메모는 실기 시험과 품질관리 면접 답변 재료가 됩니다.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-1.5">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800">3단계 · 실기 실습</span>
+            <h4 class="font-bold text-base">실기 공개문제 확인 및 학교 실습실 활용</h4>
+            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              큐넷 실기 공개문제로 과제를 확인한 뒤, 학교 가공 실습실이나 방과 후 특강에서 원료 계량·가공 공정·당도·산도·수분 측정 및 계산을 직접 반복합니다.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 space-y-1.5">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800">4단계 · 실전 점검</span>
+            <h4 class="font-bold text-base">작업 시간 배분 및 위생·안전 습관화</h4>
+            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              약 4시간 실기 흐름에 맞춰 공정 순서를 머릿속으로 시뮬레이션하고, 작업대 정리정돈·교차오염 방지·정확한 계량 절차를 매 실습마다 몸에 익힙니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 3: 준비 타임라인 & 카테고리 필터 -->
+    <section id="panel-roadmap" class="tab-panel hidden space-y-6">
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h3 class="text-xl font-bold">식품품질관리 취업 준비 타임라인</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400">
+              관심 영역별로 필터링하여 자격증·전공 실습·현장실습 준비 흐름을 한눈에 확인해 보세요.
+            </p>
+          </div>
+
+          <div id="timelineFilterGroup" class="flex flex-wrap gap-1.5">
+            <button type="button" data-cat="전체" class="tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white">전체</button>
+            <button type="button" data-cat="자격증·시험" class="tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">자격증·시험</button>
+            <button type="button" data-cat="전공·실험실습" class="tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">전공·실험실습</button>
+            <button type="button" data-cat="데이터·실무역량" class="tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">데이터·실무역량</button>
+            <button type="button" data-cat="취업·현장실습" class="tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">취업·현장실습</button>
+          </div>
+        </div>
+
+        <div id="timelineList" class="space-y-3"></div>
+      </div>
+
+      <!-- 실천 체크리스트 & 라이브 진행률 바 -->
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold">주간·6개월 실천 체크리스트</h3>
+            <p class="text-sm text-stone-600 dark:text-stone-400">체크한 항목에 따라 진행률이 실시간으로 계산됩니다.</p>
+          </div>
+          <span id="checklistBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
+            0 / 5 완료 (0%)
+          </span>
+        </div>
+
+        <div class="w-full h-3 rounded-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
+          <div id="checklistBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="checklistItems" class="space-y-2.5 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- 탭 4: 실습·면접 노트 스튜디오 -->
+    <section id="panel-studio" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm space-y-2">
+          <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">현장 품질 검사 포인트</span>
+          <h4 class="font-bold text-base">원료·공정·출하 검사 항목 정리</h4>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            당도(Brix), 산도, 수분 함량, pH, 외관·이물 확인 등 실습에서 다룬 측정 항목과 단위를 정리해 두면 실기 계산과 면접 설명이 매끄러워집니다.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm space-y-2">
+          <span class="text-xs font-bold text-amber-700 dark:text-amber-400">위생 &amp; HACCP 기초</span>
+          <h4 class="font-bold text-base">교차오염 방지와 기록 습관</h4>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            작업복·위생모·위생화 착용, 도구 세척·소독, 측정값 즉시 기록은 품질관리 직무의 기본기입니다. 실습 중 실수했던 점과 개선 방법을 기록해 보세요.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm space-y-2">
+          <span class="text-xs font-bold text-sky-700 dark:text-sky-400">엑셀·데이터 기록</span>
+          <h4 class="font-bold text-base">ITQ → 컴퓨터활용능력 2급 연결</h4>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            보유 중인 ITQ로 익힌 문서·표 작성 감각을 바탕으로 일일 검사치 평균·편차·불량률 집계 같은 실무형 스프레드시트 역량으로 확장할 수 있습니다.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 shadow-sm space-y-2">
+          <span class="text-xs font-bold text-purple-700 dark:text-purple-400">면접 자기소개 연결</span>
+          <h4 class="font-bold text-base">제과기능사·전공 실습 경험 스토리화</h4>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            반죽·발효·굽기 공정에서 배합 비율과 온도·시간 관리가 결과물에 미친 영향을 품질관리 관점(“기준치 준수가 품질을 결정한다”)으로 풀어낼 수 있습니다.
+          </p>
+        </article>
+      </div>
+
+      <!-- 나만의 실습·면접 메모 작성기 -->
+      <div class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 p-5 sm:p-6 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-lg font-bold">전공 실습·면접 답변 메모장</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400">
+            수업 시간에 배운 검사 원리나 면접 예상 답변을 적어 두고 복사해 활용할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="noteTopic" class="block text-xs font-semibold mb-1 text-stone-700 dark:text-stone-300">주제 선택</label>
+            <select id="noteTopic" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-3 py-2 text-sm">
+              <option value="식품가공기능사 실기·이론 메모">식품가공기능사 실기·이론 메모</option>
+              <option value="실험·실습 위생 및 품질 측정 기록">실험·실습 위생 및 품질 측정 기록</option>
+              <option value="식품품질관리 면접 답변 초안">식품품질관리 면접 답변 초안</option>
+              <option value="현장실습 희망 기업 조사 메모">현장실습 희망 기업 조사 메모</option>
+            </select>
+          </div>
+          <div>
+            <label for="noteTitle" class="block text-xs font-semibold mb-1 text-stone-700 dark:text-stone-300">한 줄 제목</label>
+            <input id="noteTitle" type="text" placeholder="예: 당도·산도 측정 순서 및 주의사항" class="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label for="noteBody" class="block text-xs font-semibold mb-1 text-stone-700 dark:text-stone-300">메모 내용</label>
+          <textarea id="noteBody" rows="4" placeholder="실습에서 기억할 포인트나 면접에 말할 경험을 자유롭게 적어 보세요." class="w-full rounded-2xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 p-3 text-sm leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="saveNoteBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+            메모 추가
+          </button>
+          <button type="button" id="copyNotesBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 transition">
+            전체 메모 복사
+          </button>
+        </div>
+
+        <div id="savedNotesList" class="space-y-2.5 pt-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 text-xs text-stone-500 dark:text-stone-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>수원농생명과학고 식품생명과학과 · 식품품질관리(QC/QA) 취업 준비 지원 페이지</span>
+      <span>공식 안내: Q-Net · 대한상공회의소 · 한국생산성본부</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------------------------------------------------------
+    // 1. 데이터 정의 (자격증 표, 타임라인, 체크리스트)
+    // ---------------------------------------------------------
+    const CERTIFICATIONS = [
+      {
+        name: '★ 식품가공기능사',
+        star: true,
+        owned: false,
+        desc: '식품 제조·가공 및 공정 관리 능력을 검증하는 자격으로, 필기와 실기(작업형) 시험을 봅니다.',
+        importance: '필수',
+        kind: '국가기술자격',
+        agency: '한국산업인력공단',
+        highSchool: '가능 (제한 없음)',
+        status: '없음',
+        url: 'https://www.q-net.or.kr',
+      },
+      {
+        name: '★ 위험물기능사',
+        star: true,
+        owned: false,
+        desc: '식품 공장 보일러·냉동기·세척용 화학약품 등 위험물 취급 및 안전관리를 위한 자격으로, 필기와 실기(필답형) 시험을 봅니다.',
+        importance: '우대',
+        kind: '국가기술자격',
+        agency: '한국산업인력공단',
+        highSchool: '가능 (제한 없음)',
+        status: '없음',
+        url: 'https://www.q-net.or.kr',
+      },
+      {
+        name: '★ 컴퓨터활용능력 2급',
+        star: true,
+        owned: false,
+        desc: '품질검사 데이터 집계·엑셀 통계 정리에 필수적인 스프레드시트 활용 능력을 검증하며, 필기와 실기 시험을 봅니다.',
+        importance: '우대',
+        kind: '국가기술자격',
+        agency: '대한상공회의소',
+        highSchool: '가능 (제한 없음)',
+        status: '없음',
+        url: 'https://license.korcham.net',
+      },
+      {
+        name: '환경기능사',
+        star: false,
+        owned: false,
+        desc: '식품 공장의 폐수 처리 및 대기·수질 환경 보전 업무를 보조할 수 있는 자격으로, 필기와 실기(필답형) 시험을 봅니다.',
+        importance: '있으면 좋음',
+        kind: '국가기술자격',
+        agency: '한국산업인력공단',
+        highSchool: '가능 (제한 없음)',
+        status: '없음',
+        url: 'https://www.q-net.or.kr',
+      },
+      {
+        name: '제과기능사',
+        star: false,
+        owned: true,
+        desc: '제과 원료 배합 및 제조 공정 이해도를 보여주는 자격으로, 필기와 실기(작업형) 시험을 봅니다.',
+        importance: '있음',
+        kind: '국가기술자격',
+        agency: '한국산업인력공단',
+        highSchool: '가능 (제한 없음)',
+        status: '있음',
+        url: 'https://www.q-net.or.kr',
+      },
+      {
+        name: 'ITQ (정보기술자격)',
+        star: false,
+        owned: true,
+        desc: '한글·엑셀·파워포인트 등 기본 문서 작성 및 보고서 편집 능력을 증명하며, 실기(작업형) 시험만 봅니다.',
+        importance: '있음',
+        kind: '민간자격',
+        agency: '한국생산성본부',
+        highSchool: '가능 (제한 없음)',
+        status: '있음',
+        url: 'https://license.kpc.or.kr',
+      },
+    ];
+
+    const TIMELINE_ITEMS = [
+      {
+        phase: '현재 ~ 1개월 차',
+        category: '자격증·시험',
+        title: '큐넷(Q-Net)에서 식품가공기능사 시험 일정 확인',
+        detail: '희망 회차의 필기·실기 원서접수 및 시험 날짜를 확인하고, 필기 3과목(식품화학·식품위생·식품가공)과 실기 공개문제를 내려받습니다.',
+      },
+      {
+        phase: '1 ~ 3개월 차',
+        category: '자격증·시험',
+        title: '식품가공기능사 필기 및 실기(작업형) 집중 준비',
+        detail: '전공 교과서 개념을 요약하고 과년도 기출문제 오답 원인을 정리한 뒤, 학교 실습실에서 계량·가공 공정 및 품질 수치 측정·계산을 연습합니다.',
+      },
+      {
+        phase: '전공 수업 연계',
+        category: '전공·실험실습',
+        title: '실험·실습 위생 점검 및 측정 경험 기록',
+        detail: '미생물 배지 실험, 당도·산도·수분 측정, 위생복·위생모 착용 및 교차오염 방지 습관을 쌓고 면접용 사례로 남깁니다.',
+      },
+      {
+        phase: '3 ~ 5개월 차',
+        category: '데이터·실무역량',
+        title: '컴퓨터활용능력 2급 또는 위험물기능사 취득 도전',
+        detail: '품질관리 검사 기록과 엑셀 활용 역량을 키우기 위해 컴활 2급을 준비하거나, 공장 안전·설비 연계 직무를 위해 위험물기능사를 취득합니다.',
+      },
+      {
+        phase: '5 ~ 6개월 차',
+        category: '취업·현장실습',
+        title: 'HACCP 기초 정리 및 현장실습 기업 리스트업',
+        detail: 'HACCP 7원칙 12절차 개념을 복습하고, 취업지원부 선생님과 상담하며 경기 남부(수원·화성·평택·안성 등) 식품 제조기업 정보를 정리합니다.',
+      },
+    ];
+
+    const CHECKLIST_DATA = [
+      { id: 'c1', label: '큐넷(Q-Net)에서 식품가공기능사 시험 날짜 및 실기 공개문제 확인하기', done: false },
+      { id: 'c2', label: '식품화학·식품위생·식품가공 기출문제 풀며 오답 한 줄 요약 만들기', done: false },
+      { id: 'c3', label: '학교 실습실에서 계량·가공 공정 및 품질 수치 계산 연습하기', done: false },
+      { id: 'c4', label: '컴퓨터활용능력 2급 또는 위험물기능사 응시 계획 세우기', done: false },
+      { id: 'c5', label: 'HACCP 7원칙 12절차 기초 정리 및 취업지원부 상담으로 관심 기업 조사하기', done: false },
+    ];
+
+    let notes = [
+      {
+        topic: '식품품질관리 면접 답변 초안',
+        title: '제과기능사 & 식품가공기능사 연결 포인트',
+        body: '제과 실습에서 원료 배합과 온도·시간 관리가 결과물 품질을 좌우한다는 점을 배웠고, 식품가공기능사 공부로 공정 원리와 위생 관리 체계를 더해 식품품질관리 직무에 기여하고 싶습니다.',
+      },
+    ];
+
+    let currentCertFilter = 'all';
+    let currentTimelineCat = '전체';
+
+    // ---------------------------------------------------------
+    // 2. 유틸리티: 토스트 메시지 표시
+    // ---------------------------------------------------------
+    function showToast(msg) {
+      const toast = document.getElementById('statusToast');
+      const msgEl = document.getElementById('statusToastMsg');
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+    }
+
+    document.getElementById('closeToastBtn').addEventListener('click', () => {
+      document.getElementById('statusToast').classList.add('hidden');
+    });
+
+    // ---------------------------------------------------------
+    // 3. 테마 전환 (라이트 / 다크)
+    // ---------------------------------------------------------
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function syncThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      syncThemeIcon();
+    });
+    syncThemeIcon();
+
+    // ---------------------------------------------------------
+    // 4. 내비게이션 탭 전환
+    // ---------------------------------------------------------
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const panels = {
+      overview: document.getElementById('panel-overview'),
+      gosi: document.getElementById('panel-gosi'),
+      roadmap: document.getElementById('panel-roadmap'),
+      studio: document.getElementById('panel-studio'),
+    };
+
+    navTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        navTabs.forEach((b) => {
+          b.className = 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800';
+        });
+        btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-emerald-600 text-white shadow-sm';
+
+        Object.keys(panels).forEach((key) => {
+          if (key === target) {
+            panels[key].classList.remove('hidden');
+          } else {
+            panels[key].classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 5. 자격증 표 렌더링 & 필터
+    // ---------------------------------------------------------
+    function renderCertTable() {
+      const tbody = document.getElementById('certTableBody');
+      const filtered = CERTIFICATIONS.filter((item) => {
+        if (currentCertFilter === 'star') return item.star;
+        if (currentCertFilter === 'owned') return item.owned;
+        return true;
+      });
+
+      tbody.innerHTML = filtered
+        .map((item) => {
+          const badgeClass =
+            item.importance === '필수'
+              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200'
+              : item.importance === '우대'
+              ? 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200'
+              : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300';
+
+          const statusClass = item.owned
+            ? 'text-emerald-700 dark:text-emerald-400 font-bold'
+            : 'text-stone-500 dark:text-stone-400';
+
+          return `
+            <tr class="hover:bg-stone-50/80 dark:hover:bg-stone-800/40 transition">
+              <td class="py-3.5 px-3 font-bold whitespace-nowrap">${item.name}</td>
+              <td class="py-3.5 px-3 leading-relaxed text-stone-700 dark:text-stone-300">${item.desc}</td>
+              <td class="py-3.5 px-3 whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass}">${item.importance}</span>
+              </td>
+              <td class="py-3.5 px-3 whitespace-nowrap">${item.kind}</td>
+              <td class="py-3.5 px-3 whitespace-nowrap">${item.agency}</td>
+              <td class="py-3.5 px-3 whitespace-nowrap">${item.highSchool}</td>
+              <td class="py-3.5 px-3 whitespace-nowrap ${statusClass}">${item.status}</td>
+              <td class="py-3.5 px-3 whitespace-nowrap">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-400 underline font-medium hover:opacity-80">
+                  ${item.url.replace('https://', '')}
+                </a>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('.cert-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCertFilter = btn.getAttribute('data-cert-filter');
+        document.querySelectorAll('.cert-filter-btn').forEach((b) => {
+          b.className = 'cert-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 hover:bg-stone-200 dark:hover:bg-stone-700';
+        });
+        btn.className = 'cert-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900';
+        renderCertTable();
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 6. 타임라인 렌더링 & 카테고리 필터
+    // ---------------------------------------------------------
+    function renderTimeline() {
+      const container = document.getElementById('timelineList');
+      const list =
+        currentTimelineCat === '전체'
+          ? TIMELINE_ITEMS
+          : TIMELINE_ITEMS.filter((i) => i.category === currentTimelineCat);
+
+      container.innerHTML = list
+        .map(
+          (item) => `
+          <div class="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-800/40 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">${item.phase}</span>
+                <span class="text-xs font-semibold text-stone-500 dark:text-stone-400">${item.category}</span>
+              </div>
+              <h4 class="font-bold text-base">${item.title}</h4>
+              <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${item.detail}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.querySelectorAll('.tl-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentTimelineCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.tl-filter-btn').forEach((b) => {
+          b.className = 'tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200';
+        });
+        btn.className = 'tl-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white';
+        renderTimeline();
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 7. 체크리스트 & 진행률 바
+    // ---------------------------------------------------------
+    function updateChecklistProgress() {
+      const total = CHECKLIST_DATA.length;
+      const doneCount = CHECKLIST_DATA.filter((item) => item.done).length;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+      document.getElementById('checklistBadge').textContent = `${doneCount} / ${total} 완료 (${pct}%)`;
+      document.getElementById('checklistBar').style.width = `${pct}%`;
+      document.getElementById('heroProgressText').textContent = `${pct}% 완료 (${doneCount}/${total})`;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklistItems');
+      container.innerHTML = CHECKLIST_DATA.map(
+        (item) => `
+          <label class="flex items-start gap-3 p-3 rounded-2xl border border-stone-200 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-800/50 cursor-pointer transition">
+            <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} class="mt-1 w-4 h-4 accent-emerald-600 rounded" />
+            <span class="text-sm leading-relaxed ${item.done ? 'line-through text-stone-400 dark:text-stone-500' : 'text-stone-800 dark:text-stone-200'}">${item.label}</span>
+          </label>
+        `
+      ).join('');
+
+      container.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+        box.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-check-id');
+          const target = CHECKLIST_DATA.find((c) => c.id === id);
+          if (target) {
+            target.done = e.target.checked;
+            renderChecklist();
+            updateChecklistProgress();
+          }
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 8. 실습·면접 메모장
+    // ---------------------------------------------------------
+    function renderNotes() {
+      const listEl = document.getElementById('savedNotesList');
+      listEl.innerHTML = notes
+        .map(
+          (n, idx) => `
+          <div class="p-4 rounded-2xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-800/50 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">${n.topic}</span>
+              <h4 class="font-bold text-sm sm:text-base">${n.title}</h4>
+              <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed whitespace-pre-line">${n.body}</p>
+            </div>
+            <button type="button" data-del-note="${idx}" class="text-xs font-semibold text-stone-400 hover:text-red-600 shrink-0">삭제</button>
+          </div>
+        `
+        )
+        .join('');
+
+      listEl.querySelectorAll('[data-del-note]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const index = Number(btn.getAttribute('data-del-note'));
+          notes.splice(index, 1);
+          renderNotes();
+          showToast('메모가 삭제되었습니다.');
+        });
+      });
+    }
+
+    document.getElementById('saveNoteBtn').addEventListener('click', () => {
+      const topic = document.getElementById('noteTopic').value;
+      const titleInput = document.getElementById('noteTitle');
+      const bodyInput = document.getElementById('noteBody');
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+
+      if (!title && !body) {
+        showToast('제목이나 메모 내용을 입력해 주세요.');
+        return;
+      }
+
+      notes.unshift({
+        topic,
+        title: title || '제목 없는 메모',
+        body: body || '',
+      });
+      titleInput.value = '';
+      bodyInput.value = '';
+      renderNotes();
+      showToast('새 메모가 추가되었습니다.');
+    });
+
+    document.getElementById('copyNotesBtn').addEventListener('click', () => {
+      if (notes.length === 0) {
+        showToast('복사할 메모가 없습니다.');
+        return;
+      }
+      const formatted = notes
+        .map((n) => `[${n.topic}] ${n.title}\n${n.body}`)
+        .join('\n\n---\n\n');
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = formatted;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('전체 메모가 클립보드에 복사되었습니다.');
+      } catch (err) {
+        showToast('복사 중 문제가 발생했습니다.');
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // 초기 렌더링
+    renderCertTable();
+    renderTimeline();
+    renderChecklist();
+    updateChecklistProgress();
+    renderNotes();
+  </script>
+</body>
+</html>
