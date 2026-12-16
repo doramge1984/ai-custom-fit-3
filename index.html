@@ -1497,12 +1497,12 @@ details.tpdet{margin-bottom:3em!important}
     <figure class="sharefig andfig"><img class="shot gn-img" src="img/ipad_add_account.jpg" alt="아이패드 크롬 새 탭에서 오른쪽 위 프로필을 누르면 나오는 계정 창: 계정 추가, 로그아웃" loading="lazy"><figcaption>🍎 아이패드 크롬 · 프로필 동그라미를 누른 화면</figcaption></figure></div>
   <div class="links"><a class="linkbtn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기 ↗</a></div>
   <div class="gemnote"><div class="gn-tx"><b>📱 태블릿에서 Gemini 버튼을 누르면 이 창이 떠요</b>
-    <p>맨 위 <b>💎 Gemini</b>나 프롬프트 옆 <b>[Gemini 열기]</b>를 누르면, Gemini <b>앱</b>으로 넘어가지 않도록 주소만 복사하고 이 안내 창을 보여 줘요. 놀라지 말고 순서대로 해요.</p>
+    <p>맨 위 <b>💎 Gemini</b>를 누르면, Gemini <b>앱</b>으로 넘어가지 않도록 주소만 복사하고 이 안내 창을 보여 줘요. 놀라지 말고 순서대로 해요.</p>
     <ol class="setlist"><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기 → 이동</b>.</li><li>오른쪽 위 동그라미가 <b>오늘 받은 수업 계정</b>인지 확인해요.</li></ol>
     <p class="note">왜? 앱으로 열리면 태블릿에 원래 있던 <b>다른 계정</b>으로 열릴 수 있어서예요.</p></div>
     <img class="shot gn-img" src="img/gemini_guide.jpg" alt="Gemini 버튼을 누르면 뜨는 안내 창: 주소를 복사했어요, 크롬 새 탭에서 붙여넣기" loading="lazy"></div>
   <div class="gemnote lp"><div class="gn-tx"><b>✨ 더 쉬운 방법: 버튼을 <u>꾹</u> 누르기</b>
-    <p>💎 Gemini나 [Gemini 열기] 버튼을 <b>짧게 누르지 말고 꾹</b> 누르면 메뉴가 떠요. 여기서 <b>새 탭에서 열기</b>를 누르면 앱으로 넘어가지 않고 <b>크롬 새 탭</b>에서 바로 열려요. 주소를 복사해서 붙여 넣을 필요가 없어요.</p>
+    <p>💎 Gemini 버튼을 <b>짧게 누르지 말고 꾹</b> 누르면 메뉴가 떠요. 여기서 <b>새 탭에서 열기</b>를 누르면 앱으로 넘어가지 않고 <b>크롬 새 탭</b>에서 바로 열려요. 주소를 복사해서 붙여 넣을 필요가 없어요.</p>
     <p class="note">구글 문서·드라이브·사이트 버튼도 똑같이 <b>꾹 → 새 탭에서 열기</b>로 열면 돼요.</p></div>
     <figure class="sharefig andfig"><img class="shot gn-img" src="img/android_gemini_longpress.jpg" alt="갤럭시 탭 크롬에서 Gemini 버튼을 꾹 누르면 나오는 메뉴: 새 탭에서 열기, 새 탭을 그룹에서 열기, 시크릿 탭에서 열기 등" loading="lazy"><figcaption>🤖 갤럭시 탭 · Gemini 버튼을 꾹 누른 화면</figcaption></figure></div>
 </div></section>
@@ -6572,19 +6572,6 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){var o=document.getElementById('sGuide');if(o&&e.key==='Escape')o.hidden=true;});
 
-/* 프롬프트 복사 버튼 옆에 'Gemini 열기' 버튼 */
-document.querySelectorAll('.prompt-head .copy').forEach(function(c){
-  var head=c.closest('.prompt-head'); if(!head||head.querySelector('.gemgo')) return;
-  var t=head.textContent||'';
-  var same=/같은\s*(노트북\s*)?대화/.test(t);
-  var a=document.createElement('a');
-  a.className='gemgo'+(same?' same':''); a.target='_blank'; a.rel='noopener';
-  a.href='https://gemini.google.com/app';
-  a.textContent=same?'↩ 쓰던 Gemini 대화로':'Gemini 열기 ↗';
-  a.title=same?'새 창 말고, 방금 쓰던 Gemini 탭으로 돌아가서 붙여 넣어요':'복사한 뒤 눌러서 Gemini에 붙여 넣어요';
-  if(same){a.removeAttribute('href');a.setAttribute('role','note');}
-  c.insertAdjacentElement('afterend',a);
-});
 
 /* 태블릿·폰: Gemini·문서·드라이브·사이트 링크는 앱으로 새지 않게 → 주소 복사 + 안내 창 */
 (function(){
