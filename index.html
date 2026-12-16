@@ -4501,12 +4501,12 @@ const QS = [
 ];
 
 let st = { pins: [], sid: "", fields: [], mode: "", exp: {}, qs: [0, 1, 3] };
-try { st = Object.assign(st, JSON.parse(localStorage.getItem("jaJikmu3") || "{}")); } catch (e) {}
+try { localStorage.removeItem("jaJikmu3"); st = Object.assign(st, JSON.parse(localStorage.getItem("jaJikmu3v2") || "{}")); } catch (e) {}
 if (st.sid === "gjit") st.sid = "gj";
 let TEXT_IDS = ["iPlace", "iSchool", "iMajor", "iJob", "iPick", "iBiz", "iCert", "iChecked", "iNick"];
 const save = () => {
   const t = {}; TEXT_IDS.forEach((id) => { if ($(id)) t[id] = $(id).value; });
-  try { localStorage.setItem("jaJikmu3", JSON.stringify(Object.assign({}, st, { t }))); } catch (e) {}
+  try { localStorage.setItem("jaJikmu3v2", JSON.stringify(Object.assign({}, st, { t }))); } catch (e) {}
 };
 TEXT_IDS.forEach((id) => { if (st.t && st.t[id] != null && $(id)) $(id).value = st.t[id]; });
 
@@ -5190,7 +5190,7 @@ document.addEventListener("click", (e) => {
     st.sid = p.sid; st.mode = p.mode; st.fields = p.fields.slice(); st.exp = Object.assign({}, p.exp); $("iJob").value = p.job; if (p.major) $("iMajor").value = p.major;
     JA.rerender(); render();
   } else if (b.id === "tReset") {
-    try { localStorage.removeItem("jaJikmu3"); } catch (err) {}
+    try { localStorage.removeItem("jaJikmu3v2"); } catch (err) {}
     location.hash = "#j3"; location.reload();
   } else if (b.dataset.tpick) {
     const p = PERSONAS.find((x) => x.id === cur); $("iPick").value = p.pick[0]; $("iBiz").value = p.pick[1]; JA.refresh();
@@ -5252,7 +5252,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.p2) {
     JA.applyP2(b.dataset.p2); JA.rerender(); render2();
   } else if (b.id === "t2Reset") {
-    try { localStorage.removeItem("jaJikmu3"); } catch (err) {}
+    try { localStorage.removeItem("jaJikmu3v2"); } catch (err) {}
     location.hash = "#c2"; location.reload();
   } else if (b.id === "t2Todo") {
     ["cTodo1", "cTodo2", "cTodo3"].forEach((id, i) => setVal(id, TODOS[i])); JA.refresh();
@@ -5302,7 +5302,7 @@ document.addEventListener("click", (e) => {
     if (JA.pickCoByName && JA.ad) { const a = JA.ad(); if (a && a.company) JA.pickCoByName(p.sid, a.company); }
     JA.rerender(); render3();
   } else if (b.id === "t3Reset") {
-    try { localStorage.removeItem("jaJikmu3"); } catch (err) {}
+    try { localStorage.removeItem("jaJikmu3v2"); } catch (err) {}
     location.hash = "#e2"; location.reload();
   }
 });
