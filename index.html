@@ -4477,7 +4477,7 @@ const SCHOOLS = [
     { f: "행사·전시", j: "회의기획 · 전시기획 · 이벤트기획" },
     { f: "공기업·공공기관", j: "사무행정 · 마케팅전략기획 · 예산 · 고객관리" } ] },
   { id: "sw", school: "세종장영실고", major: "IT콘텐츠과", fields: [
-    { f: "IT·소프트웨어", j: "응용SW엔지니어링 · UI/UX엔지니어링 · IT시스템관리" },
+    { f: "IT·소프트웨어", j: "응용SW엔지니어링 · UI/UX엔지니어링 · IT시스템관리 · 정보보호관리·운영" },
     { f: "게임·영상 콘텐츠", j: "게임콘텐츠제작 · 영상편집 · 영상그래픽" },
     { f: "디자인", j: "시각디자인 · 디지털디자인 · 캐릭터콘텐츠제작" },
     { f: "공기업·공공기관", j: "IT시스템관리 · 사무행정 · 고객관리" },
@@ -4768,7 +4768,7 @@ const { st, F, build, esc, $, v } = window.JA;
 const JA = window.JA;
 const CERTS = {
   gj: ["컴퓨터활용능력 2급", "ITQ", "호텔서비스사", "조주기능사", "제과기능사", "바리스타 (민간자격)", "국내여행안내사", "관광통역안내사", "컨벤션기획사 2급", "SMAT (서비스경영자격)", "TOEIC", "한국사능력검정시험"],
-  sw: ["정보처리기능사", "컴퓨터그래픽스운용기능사", "웹디자인개발기능사", "ITQ", "GTQ", "컴퓨터활용능력 2급", "한국사능력검정시험"],
+  sw: ["정보처리기능사", "리눅스마스터 2급", "네트워크관리사 2급", "컴퓨터그래픽스운용기능사", "웹디자인개발기능사", "ITQ", "GTQ", "컴퓨터활용능력 2급", "한국사능력검정시험"],
   hb: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "전산회계 2급", "FAT 2급", "정보처리기능사", "한국사능력검정시험"],
   etc: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "GTQ", "한국사능력검정시험"],
   open: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "GTQ", "한국사능력검정시험"],
@@ -4841,6 +4841,8 @@ const QNET = (q) => "https://www.q-net.or.kr/totalSearch.do?gSite=Q&totalQuery="
 const certUrl = (q) => /기능사$|호텔서비스사|국내여행안내사|관광통역안내사|컨벤션기획사|기사$/.test(q) ? QNET(q)
   : /SMAT|ITQ|GTQ/.test(q) ? "https://license.kpc.or.kr"
   : /컴퓨터활용능력|워드프로세서/.test(q) ? "https://license.korcham.net"
+  : /리눅스마스터/.test(q) ? "https://www.ihd.or.kr"
+  : /네트워크관리사/.test(q) ? "https://www.icqa.or.kr"
   : /바리스타/.test(q) ? "https://www.pqi.or.kr/indexMain.do"
   : "https://search.naver.com/search.naver?query=" + encodeURIComponent(q + " 자격증");
 const followName = () => v("cFollow") || st.follow || "";
