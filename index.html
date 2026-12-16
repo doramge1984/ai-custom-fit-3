@@ -4767,7 +4767,7 @@ renderStatic();
 const { st, F, build, esc, $, v } = window.JA;
 const JA = window.JA;
 const CERTS = {
-  gj: ["컴퓨터활용능력 2급", "ITQ", "호텔서비스사", "조주기능사", "제과기능사", "바리스타 (민간자격)", "국내여행안내사", "TOEIC", "한국사능력검정시험"],
+  gj: ["컴퓨터활용능력 2급", "ITQ", "호텔서비스사", "조주기능사", "제과기능사", "바리스타 (민간자격)", "국내여행안내사", "관광통역안내사", "컨벤션기획사 2급", "SMAT (서비스경영자격)", "TOEIC", "한국사능력검정시험"],
   sw: ["정보처리기능사", "컴퓨터그래픽스운용기능사", "웹디자인개발기능사", "ITQ", "GTQ", "컴퓨터활용능력 2급", "한국사능력검정시험"],
   hb: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "전산회계 2급", "FAT 2급", "정보처리기능사", "한국사능력검정시험"],
   etc: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "GTQ", "한국사능력검정시험"],
@@ -4838,7 +4838,9 @@ const PCF = () => ["너는 특성화고 학생의 취업을 돕는 취업지원 
   { v: "4. 지금 지원할 공고가 없으면, 최근 1년 안에 올라왔던 이 직무 고졸 공고 2~3개를 [마감됨] 표시와 함께 보여 줘. 회사들이 어떤 사람을 원하는지(지원 자격, 우대 사항, 하는 일) 보려는 거야.\n\n", cls: "qblue" },
   "규칙: 회사 이름과 링크는 실제로 있는 것만 쓰고, 확실하지 않으면 \"확인 필요\"라고 써 줘.\n마지막에 내가 오늘 바로 해 볼 검색 1가지를 알려 줘."];
 const QNET = (q) => "https://www.q-net.or.kr/totalSearch.do?gSite=Q&totalQuery=" + encodeURIComponent(q) + "&searchSort=weight&pageNum=1&resFlag=off&searchMenu=total&gId=&searchQuery=" + encodeURIComponent(q);
-const certUrl = (q) => /기능사$|호텔서비스사|국내여행안내사|관광통역안내사|기사$/.test(q) ? QNET(q)
+const certUrl = (q) => /기능사$|호텔서비스사|국내여행안내사|관광통역안내사|컨벤션기획사|기사$/.test(q) ? QNET(q)
+  : /SMAT|ITQ|GTQ/.test(q) ? "https://license.kpc.or.kr"
+  : /컴퓨터활용능력|워드프로세서/.test(q) ? "https://license.korcham.net"
   : /바리스타/.test(q) ? "https://www.pqi.or.kr/indexMain.do"
   : "https://search.naver.com/search.naver?query=" + encodeURIComponent(q + " 자격증");
 const followName = () => v("cFollow") || st.follow || "";
@@ -4865,7 +4867,7 @@ const MAP = () => {
 function renderCertStatic() {
   const list = CERTS[sid()].concat(Object.keys(st.certs).filter((k) => !CERTS[sid()].includes(k)));
   $("cFollowPick").innerHTML = list.map((c) => '<button class="tab" type="button" data-follow="' + esc(c) + '" aria-selected="' + (st.follow === c && !v("cFollow")) + '">' + esc(c) + "</button>").join("");
-  $("cCertInfo").innerHTML = '<span class="note">🔎 자격증이 뭔지 궁금하면 눌러요 (큐넷 = 국가자격 공식 검색)</span> ' + list.map((c) => { const q = c.replace(/\s*\(.*\)$/, ""); const url = certUrl(q); return '<a class="chip" href="' + url + '" target="_blank" rel="noopener">' + esc(q) + (url.indexOf("q-net") > -1 ? " · 큐넷" : url.indexOf("pqi") > -1 ? " · 민간자격정보" : "") + " ↗</a>"; }).join(" ");
+  $("cCertInfo").innerHTML = '<span class="note">🔎 자격증이 뭔지 궁금하면 눌러요 (큐넷 = 국가자격 공식 검색)</span> ' + list.map((c) => { const q = c.replace(/\s*\(.*\)$/, ""); const url = certUrl(q); return '<a class="chip" href="' + url + '" target="_blank" rel="noopener">' + esc(q) + (url.indexOf("q-net") > -1 ? " · 큐넷" : url.indexOf("pqi") > -1 ? " · 민간자격정보" : url.indexOf("kpc") > -1 ? " · KPC" : url.indexOf("korcham") > -1 ? " · 대한상공회의소" : "") + " ↗</a>"; }).join(" ");
   $("cCerts").innerHTML = list.map((c) => { const s = st.certs[c]; return '<button class="tab cstate ' + (s === "있음" ? "has" : "") + '" type="button" data-cert="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
   $("cPlan").innerHTML = PLANS.map((p) => '<button class="tab" type="button" data-plan="' + p + '" aria-selected="' + (st.plan === p) + '">' + p + "</button>").join("");
   $("cMajorBox").hidden = !(st.plan === "진학" || st.adMode === "major");
