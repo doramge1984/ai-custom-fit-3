@@ -3438,8 +3438,9 @@ details.tpdet{margin-bottom:3em!important}
       <div class="ws-card ws-left ws-hot"><div class="ws-ic">🙊</div><div class="ws-big">주의할 것</div><p>면접은 <b>블라인드</b>예요.<br>이름·학교 이름을 말하지 않아요</p></div>
     </div>
     <div class="pick"><h4>가고 싶은 학과</h4>
-      <div class="inputs"><label class="field">학과<input id="uniDept" placeholder="예: 호텔관광경영학과, 항공서비스학과, 컴퓨터공학과"></label></div>
+      <p class="note" style="margin:0 0 .3rem">💡 예시를 누르거나, 아래 칸에 <b>직접</b> 써요</p>
       <div class="tabs" style="margin-top:.4rem"><button class="tab" type="button" data-unidept="호텔관광경영학과">호텔관광경영학과</button><button class="tab" type="button" data-unidept="관광경영학과">관광경영학과</button><button class="tab" type="button" data-unidept="항공서비스학과">항공서비스학과</button><button class="tab" type="button" data-unidept="컨벤션·이벤트 관련 학과">컨벤션·이벤트 관련 학과</button><button class="tab" type="button" data-unidept="컴퓨터공학과">컴퓨터공학과</button></div>
+      <div class="inputs" style="margin-top:.5rem"><label class="field">✏️ 가고 싶은 학과 직접 쓰기 <small>(다른 학교·다른 학과도 OK)</small><input id="uniDept" placeholder="예: ○○대학교 관광경영학과, 외식조리학과, 유아교육과"></label></div>
     </div>
     <div class="prompt"><div class="prompt-head">대학 면접 답변 만들기<button class="copy" type="button" data-copy="pUni">복사</button></div><pre id="pUni"></pre></div>
     <p class="note">자기소개서를 쓴 <b>같은 대화창</b>에 붙여 넣어요. AI가 내 경험 문단을 알고 있어서 바로 면접 연습을 할 수 있어요. 수업 뒤에는 마이크 🎤로 소리 내어 답해 봐요.</p>
@@ -3464,7 +3465,7 @@ details.tpdet{margin-bottom:3em!important}
     pre.dataset.plain = t;
     pre.innerHTML = esc(t).replace(esc(D), dept ? '<span class="filled">' + esc(D) + "</span>" : '<span class="fill">' + esc(D) + "</span>");
   };
-  document.addEventListener("input", (e) => { if (e.target === inp) r(); });
+  document.addEventListener("input", (e) => { if (e.target !== inp) return; document.querySelectorAll("[data-unidept]").forEach((x) => x.setAttribute("aria-selected", x.dataset.unidept === inp.value.trim())); r(); });
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-unidept]"); if (!b) return; inp.value = b.dataset.unidept; document.querySelectorAll("[data-unidept]").forEach((x) => x.setAttribute("aria-selected", x === b)); r(); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-sid],[data-grade]")) setTimeout(r, 50); });
   r();
