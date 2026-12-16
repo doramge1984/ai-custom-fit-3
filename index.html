@@ -3175,6 +3175,7 @@ details.tpdet{margin-bottom:3em!important}
     <details class="fown"><summary>🏢 다른 회사로 하고 싶다면 <span class="fown-sub">나중에 진짜 지원할 회사도 여기에 넣어요</span></summary>
       <div class="inputs" style="grid-template-columns:1fr 1fr"><label class="field">회사 이름<input id="fCoOwn" placeholder="예: 이랜드파크"></label><label class="field">지원 직무<input id="fJobOwn" placeholder="예: 서비스인턴 (F&amp;B·조리)"></label></div>
       <p class="note">직접 쓴 회사는 채용공고의 업무 내용·지원 자격·우대 사항을 AI 대화에 직접 붙여 넣어요. 자소서 문항도 공고에서 찾아 양식에 적어요.</p>
+      <p class="note">🏫 <b>학교에 내는 자기소개서</b>(교내 추천·장학금·취업반 선발)도 여기에 "우리 학교 ○○ 추천서"처럼 적고, 학교가 준 문항으로 똑같이 하면 돼요. 🎓 대학 진학은 PART 2 맨 아래 <b>「대학 면접 답변 만들기」</b>로 가요.</p>
     </details>
     </section>
     <section class="fsec fsec-q">
@@ -3426,6 +3427,49 @@ details.tpdet{margin-bottom:3em!important}
     <p class="note">답하다가 막히면 그 문장은 <b>내가 설명할 수 없는 문장</b>이에요. 양식으로 돌아가 내 말로 고쳐요.</p>
   </div>
 </article>
+
+<article class="stepcard" id="f7uni">
+  <div class="head" role="button" tabindex="0"><span class="num numx">🎓</span><h3>진학한다면: 대학 면접 답변 만들기</h3><span class="badge">진학 희망</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="tip" style="margin:0 0 1rem">🎓 <b>대학은 자기소개서를 받지 않아요.</b> 2024학년도 대입부터 자기소개서가 없어졌어요. 대신 대학은 <b>학교생활기록부(생기부)</b>를 읽고, 면접에서 거기 적힌 활동을 물어요. "그 활동에서 <b>무엇을 했고 무엇을 느꼈나요?</b>" 오늘 만든 경험 문단이 바로 그 답의 재료예요.</div>
+    <div class="ws-three" style="margin:0 0 1rem">
+      <div class="ws-card ws-left"><div class="ws-ic">📘</div><div class="ws-big">면접관이 보는 것</div><p>학교생활기록부<br><small>세부능력 및 특기사항(세특), 동아리·진로 활동 등</small></p></div>
+      <div class="ws-card ws-left"><div class="ws-ic">❓</div><div class="ws-big">자주 나오는 질문</div><p>학과 지원 동기 · 전공 관련 경험과 느낀 점 · 입학 후 공부 계획</p></div>
+      <div class="ws-card ws-left ws-hot"><div class="ws-ic">🙊</div><div class="ws-big">주의할 것</div><p>면접은 <b>블라인드</b>예요.<br>이름·학교 이름을 말하지 않아요</p></div>
+    </div>
+    <div class="pick"><h4>가고 싶은 학과</h4>
+      <div class="inputs"><label class="field">학과<input id="uniDept" placeholder="예: 호텔관광경영학과, 항공서비스학과, 컴퓨터공학과"></label></div>
+      <div class="tabs" style="margin-top:.4rem"><button class="tab" type="button" data-unidept="호텔관광경영학과">호텔관광경영학과</button><button class="tab" type="button" data-unidept="관광경영학과">관광경영학과</button><button class="tab" type="button" data-unidept="항공서비스학과">항공서비스학과</button><button class="tab" type="button" data-unidept="컨벤션·이벤트 관련 학과">컨벤션·이벤트 관련 학과</button><button class="tab" type="button" data-unidept="컴퓨터공학과">컴퓨터공학과</button></div>
+    </div>
+    <div class="prompt"><div class="prompt-head">대학 면접 답변 만들기<button class="copy" type="button" data-copy="pUni">복사</button></div><pre id="pUni"></pre></div>
+    <p class="note">자기소개서를 쓴 <b>같은 대화창</b>에 붙여 넣어요. AI가 내 경험 문단을 알고 있어서 바로 면접 연습을 할 수 있어요. 수업 뒤에는 마이크 🎤로 소리 내어 답해 봐요.</p>
+    <p class="note">🏫 <b>학교에 내는 자기소개서</b>(교내 추천·장학금·취업반 선발 등)가 필요하면, 3단계의 <b>「다른 회사로 하고 싶다면」</b> 칸에 "우리 학교 ○○ 추천서"처럼 적고 문항을 넣어 똑같이 하면 돼요.</p>
+  </div>
+</article>
+<script id="uni-js">
+(() => {
+  const pre = document.getElementById("pUni"), inp = document.getElementById("uniDept"); if (!pre || !inp) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const r = () => {
+    const J = window.JA || {}; const st = J.st || {};
+    const dept = (inp.value || "").trim();
+    const major = (J.major && J.major()) || ""; const grade = st.grade || "2학년";
+    const D = dept || "[가고 싶은 학과]";
+    const t = "이제 대학 면접 연습을 하자. 너는 " + D + " 입학 면접관이야.\n나는 특성화고 " + (major ? major + " " : "") + grade + "이고, 이 대화에서 만든 내 경험 문단이 있어.\n" +
+      "학생부종합전형 면접에서 자주 나오는 질문 3개(학과 지원 동기, 전공과 관련된 경험과 느낀 점, 입학 후 공부 계획)를 한 번에 하나씩 물어봐 줘. 내가 답하기 전에는 다음 질문으로 넘어가지 마.\n" +
+      "- 내가 답할 때마다 좋은 점 1개, 보완할 점 1개를 짧게 알려 주고, 내 경험만으로 1분(300자 안팎) 말하기 답변 예시를 보여 줘.\n" +
+      "- 내가 하지 않은 활동, 숫자, 수상 실적은 지어내지 마.\n" +
+      "- 면접은 블라인드라서 내 이름이나 학교 이름을 말하면 안 된다고 답변 예시에서도 빼 줘.\n" +
+      "- 3개가 끝나면 학교생활기록부(세특, 동아리, 진로 활동)에 적힌 활동을 물을 때 나올 만한 꼬리질문 1개를 더 해 줘.";
+    pre.dataset.plain = t;
+    pre.innerHTML = esc(t).replace(esc(D), dept ? '<span class="filled">' + esc(D) + "</span>" : '<span class="fill">' + esc(D) + "</span>");
+  };
+  document.addEventListener("input", (e) => { if (e.target === inp) r(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-unidept]"); if (!b) return; inp.value = b.dataset.unidept; document.querySelectorAll("[data-unidept]").forEach((x) => x.setAttribute("aria-selected", x === b)); r(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-sid],[data-grade]")) setTimeout(r, 50); });
+  r();
+})();
+</script>
 
 <div class="mission"><h2>PART 2 완료! 📝</h2><p>회사를 고르고, AI에게 인터뷰를 받아, 내 말로 고친 자기소개서가 생겼어요. 다른 회사에 낼 때는 회사만 바꿔 3~5단계를 다시 하면 돼요.</p><div class="items"><div>🏢 회사 알아보기<br>+ 학습완료</div><div>📄 자소서 2문항<br>(내 말로 고침)</div><div>🎤 면접 꼬리질문<br>말로 답해 보기</div></div><p style="margin-top:18px"><a class="nextbtn" href="#xmas">🎨 보너스: 미래의 나 프로필·카드 →</a> <a class="nextbtn" href="#cert1">더 해 보기: 자격증·취업정보 (PART 3) →</a></p></div>
 </div></section>
