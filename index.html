@@ -672,6 +672,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fxl-1{border-left:6px solid #f2b705;background:#fffaf0}
 .fxl-2{border-left:6px solid #e5484d;background:#fff6f3;box-shadow:0 0 0 2px #ffd6cc,0 6px 16px rgba(229,72,77,.12)}
 .fxl-arrow{text-align:center;color:#1F7A3A;font-weight:700;margin:8px 0}.fxl-arrow span{background:#EEF7E6;border-radius:999px;padding:3px 14px;font-size:.92rem}
+.fx-tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.fx-tabs .note{margin-right:4px}.fx-tab{border:2px solid #cfe0c9;background:#fff;color:#0b3d2e;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}.fx-tab small{font-weight:500;font-size:.78rem;opacity:.75}.fx-tab.on{background:#0b3d2e;border-color:#0b3d2e;color:#fff}.fx-pane{display:none}.fx-pane.on{display:block}
 .fxl-note{margin:.8rem 0 0!important;text-align:right}
 .dans .dans-row{display:grid;grid-template-columns:11em 1fr auto;gap:10px;align-items:start;background:#fff;border-radius:10px;padding:8px 12px}
 .dans .dans-row b{color:#0B3D2E;font-size:.92rem}.dans .dans-row p{margin:0;line-height:1.6}
@@ -2878,12 +2879,35 @@ details.tpdet{margin-bottom:3em!important}
     <p class="lead fx-hook">"경험은 있는데 <b>자소서에 어떻게 써야 할지</b> 모르겠어요." → AI가 대신 써 주는 게 아니에요. <b>AI가 질문하고, 내가 답하면서</b> 기억 속 장면과 숫자를 꺼내요. 그렇게 <b>내 답으로 채운</b> 한 줄이 이렇게 자라요.</p>
 
     <div class="fx-ladder">
-      <div class="fxl-row fxl-0"><div class="fxl-tag">📝 내 한 줄</div><p>"식음료 실습에서 칵테일을 만들어 설명했다."</p></div>
+      <div class="fx-tabs" role="tablist"><span class="note">💡 눌러서 다른 예시 보기</span>
+        <button type="button" class="fx-tab on" data-fxtab="b">🗺️ 관광 마케팅<small>한국관광공사 마케팅전략기획</small></button>
+        <button type="button" class="fx-tab" data-fxtab="a">🗂 공기업 사무행정<small>한국관광공사 사무행정</small></button>
+        <button type="button" class="fx-tab" data-fxtab="c">💻 IT 앱 개발<small>IT콘텐츠과</small></button>
+      </div>
+      <div class="fx-pane on" data-fxpane="b">
+      <div class="fxl-row fxl-0"><div class="fxl-tag">📝 내 한 줄</div><p>"관광 홍보 수업에서 고양시 관광 코스 카드뉴스를 만들었다."</p></div>
       <div class="fxl-arrow"><span>⬇ <b>①</b> AI 질문 → 내가 답하기</span></div>
-      <div class="fxl-row fxl-1"><div class="fxl-tag">✨ 완성 문장</div><p>"식음료 실습에서 손님 역할 친구들에게 칵테일을 만들어 낼 때 메뉴 이름만 듣고는 무슨 맛인지 다시 묻는 일이 많아, <b>음료마다 맛과 재료를 한 줄로 정리한 설명 카드</b>를 만들어 함께 보여 드렸습니다. 그 결과 한 시간에 <b>열 번 가까이 받던 같은 질문이 두세 번으로</b> 줄었고, 실습 선생님께서 <b>다음 실습 때도 이 카드를 쓰자</b>고 하셨습니다."</p></div>
+      <div class="fxl-row fxl-1"><div class="fxl-tag">✨ 완성 문장</div><p>"관광 홍보 수업에서 고양시 관광 카드뉴스를 만들 때, 처음에는 명소만 나열해 친구들의 반응이 적었습니다. 그래서 <b>친구 20명에게 가 보고 싶은 코스를 물어본 뒤</b> '일산호수공원–킨텍스 반나절 코스'처럼 <b>시간과 동선 중심으로</b> 다시 구성했습니다. 그 결과 <b>학급 투표에서 1위</b>를 했고, 선생님께서 <b>학과 SNS에 올려 주셨습니다</b>."</p></div>
       <div class="fxl-arrow"><span>⬇ <b>②</b> 질문 6개 → 내 답 + 직무 연결</span></div>
-      <div class="fxl-row fxl-2"><div class="fxl-tag">💎 직무까지 이은 자소서 문단</div><p>"식음료 실습에서 손님 역할 친구들에게 칵테일을 만들어 내며, 메뉴 이름만으로는 손님이 맛을 떠올리기 어렵다는 것을 느꼈습니다. <b>손님이 같은 질문을 반복하지 않도록</b> 음료마다 맛과 재료를 한 줄로 정리한 <b>설명 카드</b>를 만들고, 주문을 받을 때 카드를 함께 보여 드렸습니다. 그 결과 같은 질문을 받는 일이 눈에 띄게 줄었고 <b>주문을 받는 시간도 짧아졌습니다</b>. 이를 통해 서비스는 손님이 묻기 전에 필요한 정보를 알기 쉽게 전하는 데서 시작된다는 것을 배웠으며, <b>호텔 식음료 서비스에서도 메뉴를 손님 눈높이로 안내하는 직원이 되겠습니다</b>."</p></div>
-      <p class="note fxl-note">선생님이 "식음료 실습에서 칵테일을 만들어 설명했다" + 호텔 식음료접객으로 해 본 예시예요 · 가상 경험</p>
+      <div class="fxl-row fxl-2"><div class="fxl-tag">💎 직무까지 이은 자소서 문단</div><p>"관광 홍보 수업에서 고양시를 알리는 카드뉴스를 만들며, 명소를 나열하는 것만으로는 사람들이 실제로 가고 싶어 하지 않는다는 것을 알게 되었습니다. <b>친구 20명에게 가 보고 싶은 여행 방식을 직접 묻고</b>, 그 결과에 맞춰 '일산호수공원–킨텍스 반나절 코스'처럼 시간과 동선 중심으로 내용을 다시 구성했습니다. 그 결과 <b>학급 투표에서 1위</b>를 했고, 카드뉴스는 학과 SNS에 소개되었습니다. 이 경험을 통해 <b>좋은 홍보는 방문객이 무엇을 원하는지 먼저 확인하는 데서 시작된다</b>는 것을 배웠습니다. <b>한국관광공사에서 방문객의 목소리를 바탕으로 지역의 매력을 알리는 관광 상품을 기획하겠습니다</b>."</p></div>
+      <p class="note fxl-note">선생님이 "관광 홍보 수업에서 고양시 관광 코스 카드뉴스를 만들었다" + 한국관광공사 마케팅전략기획으로 해 본 예시예요 · 가상 경험</p>
+      </div>
+      <div class="fx-pane" data-fxpane="a">
+      <div class="fxl-row fxl-0"><div class="fxl-tag">📝 내 한 줄</div><p>"학과 진로 체험 행사에서 참가 신청 명단을 정리했다."</p></div>
+      <div class="fxl-arrow"><span>⬇ <b>①</b> AI 질문 → 내가 답하기</span></div>
+      <div class="fxl-row fxl-1"><div class="fxl-tag">✨ 완성 문장</div><p>"학과 진로 체험 행사를 준비할 때 참가 신청이 <b>종이 신청서와 단체 채팅방으로 나뉘어</b> 들어와 이름이 빠지거나 두 번 적히는 일이 생겨, 신청을 <b>온라인 양식 하나로 모으고</b> 엑셀 명단에 반·번호 순으로 정리했습니다. 그 결과 행사 당일 <b>명단에서 빠진 학생이 한 명도 없었고</b>, 담당 선생님께서 <b>다음 행사에도 이 명단 양식을 쓰자</b>고 하셨습니다."</p></div>
+      <div class="fxl-arrow"><span>⬇ <b>②</b> 질문 6개 → 내 답 + 직무 연결</span></div>
+      <div class="fxl-row fxl-2"><div class="fxl-tag">💎 직무까지 이은 자소서 문단</div><p>"학과 진로 체험 행사를 준비하며, 참가 신청이 종이 신청서와 단체 채팅방으로 나뉘어 들어와 명단에서 이름이 빠지거나 두 번 적히는 문제를 발견했습니다. <b>신청 창구를 온라인 양식 하나로 통일</b>하고, 모인 내용을 엑셀 명단에 반·번호 순으로 정리한 뒤 <b>행사 전날 원본과 한 번 더 대조</b>했습니다. 그 결과 당일 명단 누락 없이 행사를 시작할 수 있었고, 이 양식은 다음 행사에도 쓰이게 되었습니다. 이 경험을 통해 <b>행정 업무는 작은 기록 하나도 정확하게 남겨 모두가 믿고 쓸 수 있게 만드는 일</b>이라는 것을 배웠습니다. <b>한국관광공사의 사무행정 직원으로서 행사와 회의 자료를 꼼꼼히 관리해 공사의 사업이 차질 없이 진행되도록 돕겠습니다</b>."</p></div>
+      <p class="note fxl-note">선생님이 "학과 진로 체험 행사에서 참가 신청 명단을 정리했다" + 한국관광공사 사무행정으로 해 본 예시예요 · 가상 경험</p>
+      </div>
+      <div class="fx-pane" data-fxpane="c">
+      <div class="fxl-row fxl-0"><div class="fxl-tag">📝 내 한 줄</div><p>"앱 만들기 수업에서 우리 학교 급식 메뉴 알림 앱을 만들었다."</p></div>
+      <div class="fxl-arrow"><span>⬇ <b>①</b> AI 질문 → 내가 답하기</span></div>
+      <div class="fxl-row fxl-1"><div class="fxl-tag">✨ 완성 문장</div><p>"앱 만들기 수업에서 급식 메뉴 알림 앱을 만들었지만 처음에는 친구들이 거의 쓰지 않아, <b>친구 15명에게 직접 써 보게 하고</b> 불편한 점을 물었습니다. <b>메뉴를 보려면 세 번이나 눌러야 한다</b>는 의견이 가장 많아 첫 화면에 오늘 메뉴가 바로 보이도록 고쳤습니다. 그 결과 <b>반 친구 25명 중 20명이 앱을 설치</b>했고, 선생님께서 <b>학과 발표회에서 소개해 주셨습니다</b>."</p></div>
+      <div class="fxl-arrow"><span>⬇ <b>②</b> 질문 6개 → 내 답 + 직무 연결</span></div>
+      <div class="fxl-row fxl-2"><div class="fxl-tag">💎 직무까지 이은 자소서 문단</div><p>"앱 만들기 수업에서 급식 메뉴 알림 앱을 만들며, <b>기능이 있어도 쓰기 불편하면 사용자가 떠난다</b>는 것을 알게 되었습니다. 친구 15명에게 직접 앱을 써 보게 하고 불편한 점을 모은 뒤, 가장 많이 나온 의견인 '메뉴까지 세 번 눌러야 한다'를 해결하기 위해 <b>첫 화면에 오늘 메뉴가 바로 보이도록 화면 구조를 바꿨습니다</b>. 그 결과 반 친구 25명 중 20명이 앱을 설치했고, 학과 발표회에서 소개되었습니다. 이 경험을 통해 <b>개발은 코드를 짜는 것에서 끝나지 않고 사용자의 의견으로 계속 고쳐 가는 일</b>이라는 것을 배웠습니다. <b>앱 개발자로서 사용자의 목소리를 듣고 누구나 쉽게 쓰는 서비스를 만들겠습니다</b>."</p></div>
+      <p class="note fxl-note">선생님이 "앱 만들기 수업에서 우리 학교 급식 메뉴 알림 앱을 만들었다" + 앱 개발(응용SW엔지니어링)로 해 본 예시예요 · 가상 경험</p>
+      </div>
     </div>
 
     <details class="gdocs fx-why" style="margin-bottom:1.8rem"><summary>🤔 이 프롬프트, 왜 쓰나요? (슬라이드 5장)</summary>
@@ -2893,9 +2917,9 @@ details.tpdet{margin-bottom:3em!important}
           <section class="ws-slide on">
             <h3 class="ws-title"><span class="ws-no">01</span><span>한 줄로는 <em>아무도 나를 몰라요</em></span></h3>
             <div class="ws-two">
-              <div class="ws-card ws-dim"><div class="ws-ic">📝</div><div class="ws-big">내가 쓴 한 줄</div><p class="ws-quote">"식음료 실습에서 칵테일을 만들어 설명했다."</p><p>→ 심사관: "그래서요? 누구나 하는 거 아니에요?"</p></div>
+              <div class="ws-card ws-dim"><div class="ws-ic">📝</div><div class="ws-big">내가 쓴 한 줄</div><p class="ws-quote">"관광 홍보 수업에서 고양시 관광 코스 카드뉴스를 만들었다."</p><p>→ 심사관: "그래서요? 누구나 하는 거 아니에요?"</p></div>
               <div class="ws-vs">VS</div>
-              <div class="ws-card ws-hot"><div class="ws-ic">🎬</div><div class="ws-big">AI와 함께 펼친 문단</div><p class="ws-quote">"음료마다 맛과 재료를 정리한 설명 카드를 만들어 함께 보여 드렸습니다. … 호텔에서도 메뉴를 손님 눈높이로 안내하겠습니다."</p><p>→ 심사관: "이 학생은 <b>손님 입장에서 미리 준비하는</b> 사람이구나!"</p></div>
+              <div class="ws-card ws-hot"><div class="ws-ic">🎬</div><div class="ws-big">AI와 함께 펼친 문단</div><p class="ws-quote">"친구 20명에게 가 보고 싶은 코스를 묻고, 시간과 동선 중심으로 다시 구성했습니다. … 방문객의 목소리를 바탕으로 관광 상품을 기획하겠습니다."</p><p>→ 심사관: "이 학생은 <b>방문객이 원하는 걸 먼저 확인하는</b> 사람이구나!"</p></div>
             </div>
             <p class="ws-take">👉 내 경험은 <b>이미 충분히 좋아요</b>. 다만 한 줄 안에 <b>갇혀 있을 뿐</b>이에요</p>
           </section>
@@ -5974,14 +5998,14 @@ window.TALK = [
   next: "다 쓴 사람 채팅에 '✍️'! 이 한 줄이 어떻게 자기소개서 문장으로 자라는지 볼까요?" },
 
 { sec: "PART 2", deck: "1+ · 💎 경험 펼치기", kind: "act", title: "한 줄 → 완성 문장 → 직무 문단",
-  q: "'식음료 실습에서 칵테일을 만들어 설명했다.' 이 한 줄이 어떻게 바뀔까요?",
-  say: "AI가 질문하고 내가 답하면, 이렇게 자라요.\n✨ \"칵테일 이름만 듣고 맛을 다시 묻는 손님이 많아, 음료마다 맛과 재료를 적은 설명 카드를 만들어 함께 보여 드렸습니다. 한 시간에 열 번 가까이 받던 같은 질문이 두세 번으로 줄었고…\"\n**AI가 지어낸 게 아니라, 질문에 대한 내 대답으로 채운 거예요.**",
+  q: "'관광 홍보 수업에서 고양시 관광 코스 카드뉴스를 만들었다.' 이 한 줄이 어떻게 바뀔까요?",
+  say: "AI가 질문하고 내가 답하면, 이렇게 자라요.\n✨ \"처음엔 명소만 나열해 반응이 적어, 친구 20명에게 가 보고 싶은 코스를 물어본 뒤 시간과 동선 중심으로 다시 구성했습니다. 그 결과 학급 투표에서 1위를 했고…\"\n💎 직무 문단은 한국관광공사 마케팅전략기획까지 이어요. PART 1에서 본 그 공고예요!\n**AI가 지어낸 게 아니라, 질문에 대한 내 대답으로 채운 거예요.**",
   do: ["⚡ ① 한 줄 → 완성 문장 (5분): 감 잡기", "💎 ② 질문 6개 → 직무 문단 (10분): 자기소개서용", "AI와 약속 3가지: ✋ 재료는 나 🖍 굵은 글씨(지어낸 말)는 지우기 🙆 기억 안 나면 '모름'도 정답"],
   tip: ["시간이 빠듯하면 ①만 하고 2단계로", "AI가 지어낸 숫자를 학생이 그대로 쓰는지 순회하며 확인"],
   next: "그런데 이걸 왜 해야 할까요? 그냥 한 줄로 쓰면 안 될까요?" },
 
 { sec: "PART 2", deck: "1+ · 🤔 왜 쓰나요?", no: "1/5", kind: "slide", title: "한 줄로는 아무도 나를 몰라요",
-  say: "\"칵테일을 만들어 설명했다.\" → 심사관: \"그래서요? 누구나 하는 거 아니에요?\"\nAI와 펼친 문단 → 심사관: \"이 학생은 **손님 입장에서 미리 준비하는 사람**이구나!\"\n**여러분 경험은 이미 충분히 좋아요. 한 줄 안에 갇혀 있을 뿐이에요.**",
+  say: "\"카드뉴스를 만들었다.\" → 심사관: \"그래서요? 누구나 하는 거 아니에요?\"\nAI와 펼친 문단 → 심사관: \"이 학생은 **방문객이 원하는 걸 먼저 확인하는 사람**이구나!\"\n**여러분 경험은 이미 충분히 좋아요. 한 줄 안에 갇혀 있을 뿐이에요.**",
   next: "혼자 쓰면 왜 막막할까요? 써 본 사람은 알죠?" },
 
 { sec: "PART 2", deck: "1+ · 🤔 왜 쓰나요?", no: "2/5", kind: "slide", title: "⏩ 혼자 쓰면 막막한 이유", img: "img/talk_c76.jpg",
@@ -7444,6 +7468,9 @@ document.addEventListener("click", (e) => { const b = e.target.closest("#dansFil
     if (k >= 0) { d._wsGo(k); d.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }));
 })();
+</script>
+<script id="fxtabs-js">
+document.querySelectorAll('.fx-tabs').forEach(function(t){t.addEventListener('click',function(e){var b=e.target.closest('[data-fxtab]');if(!b)return;var L=t.closest('.fx-ladder'),k=b.dataset.fxtab;L.querySelectorAll('[data-fxtab]').forEach(function(x){x.classList.toggle('on',x===b)});L.querySelectorAll('[data-fxpane]').forEach(function(x){x.classList.toggle('on',x.dataset.fxpane===k)});});});
 </script>
 </body>
 </html>
