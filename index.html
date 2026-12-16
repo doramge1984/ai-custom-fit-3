@@ -4378,13 +4378,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 /* 학과별 직무 지도 (NCS 세분류명, 고용노동부 고시 제2026-19호) */
 const SCHOOLS = [
-  { id: "gj", school: "일산국제컨벤션고", major: "컨벤션관광과", fields: [
-    { f: "호텔·리조트", j: "객실관리 · 접객서비스 · 연회관리 · 부대시설관리" },
-    { f: "항공·여행", j: "항공객실서비스 · 여행상품상담 · 여행상품개발 · 국내/해외여행안내" },
-    { f: "행사·전시", j: "회의기획 · 전시기획 · 이벤트기획" },
-    { f: "카페·외식", j: "커피관리 · 식음료접객 · 바텐더 · 외식운영관리" },
-    { f: "공기업·공공기관", j: "사무행정 · 예산 · 고객관리" } ] },
-  { id: "gjit", school: "일산국제컨벤션고", major: "호텔관광과", fields: [
+  { id: "gj", school: "일산국제컨벤션고", major: "", label: "일산국제컨벤션고 · 호텔관광과 / 컨벤션관광과", fields: [
     { f: "호텔·리조트", j: "객실관리 · 접객서비스 · 연회관리 · 부대시설관리" },
     { f: "카페·외식", j: "커피관리 · 식음료접객 · 바텐더 · 외식운영관리" },
     { f: "항공·여행", j: "항공객실서비스 · 여행상품상담 · 여행상품개발 · 국내/해외여행안내" },
@@ -4490,6 +4484,7 @@ const QS = [
 
 let st = { pins: [], sid: "", fields: [], mode: "", exp: {}, qs: [0, 1, 3] };
 try { st = Object.assign(st, JSON.parse(localStorage.getItem("jaJikmu3") || "{}")); } catch (e) {}
+if (st.sid === "gjit") st.sid = "gj";
 let TEXT_IDS = ["iPlace", "iSchool", "iMajor", "iJob", "iPick", "iBiz", "iCert", "iChecked", "iNick"];
 const save = () => {
   const t = {}; TEXT_IDS.forEach((id) => { if ($(id)) t[id] = $(id).value; });
@@ -4568,9 +4563,9 @@ const JA = window.JA = { setPrompt, st, F, build, esc, $, v, cur, school, major,
   addText: (ids) => ids.forEach((id) => { TEXT_IDS.push(id); if (st.t && st.t[id] != null && $(id)) $(id).value = st.t[id]; }),
   rerender: () => renderStatic(), refresh: () => renderPrompts() };
 function renderStatic() {
-  const schoolHtml = SCHOOLS.map((s) => '<button class="tab" type="button" data-sid="' + s.id + '" aria-selected="' + (s.id === st.sid) + '">' + esc(s.id === "etc" ? "다른 학교 (직접 입력)" : s.id === "open" ? "🌏 학과와 상관없이 찾아볼래요" : s.major ? s.school + " · " + s.major : s.school + " (학과 직접 입력)") + "</button>").join("");
+  const schoolHtml = SCHOOLS.map((s) => '<button class="tab" type="button" data-sid="' + s.id + '" aria-selected="' + (s.id === st.sid) + '">' + esc(s.label ? s.label : s.id === "etc" ? "다른 학교 (직접 입력)" : s.id === "open" ? "🌏 학과와 상관없이 찾아볼래요" : s.major ? s.school + " · " + s.major : s.school + " (학과 직접 입력)") + "</button>").join("");
   document.querySelectorAll("[data-schooltabs]").forEach((el) => { el.innerHTML = schoolHtml; });
-  $("customSchool").hidden = !(st.sid === "etc" || st.sid === "hb"); $("iSchool").parentElement.hidden = st.sid === "hb";
+  $("customSchool").hidden = !(st.sid === "etc" || st.sid === "hb" || st.sid === "gj"); $("iSchool").parentElement.hidden = st.sid === "hb" || st.sid === "gj"; $("iMajor").placeholder = st.sid === "gj" ? "예: 호텔관광과, 컨벤션관광과, 관광과" : "예: 경영과";
   const s = cur();
   const list = s && s.fields.length ? s.fields : BIG.map((f) => ({ f, j: NCS[f].map((x) => x[0]).join(" · ") }));
   const extra = st.fields.filter((f) => !list.some((x) => x.f === f)).map((f) => ({ f, j: "직무분류표에서 추가한 분야" }));
@@ -4627,7 +4622,7 @@ function renderPrompts() {
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.sid) { if (st.sid !== b.dataset.sid) st.fields = []; st.sid = b.dataset.sid; renderStatic(); return; }
+  if (b.dataset.sid) { if (st.sid !== b.dataset.sid) st.fields = []; st.sid = b.dataset.sid; { const m = $("iMajor"); if (m) { const tour = /관광/.test(m.value); if (st.sid === "gj" && !tour) m.value = "호텔관광과"; else if (st.sid !== "gj" && tour) m.value = ""; m.dispatchEvent(new Event("input", { bubbles: true })); } } renderStatic(); return; }
   const f = b.dataset.field || b.dataset.big;
   if (f) {
     if (st.fields.includes(f)) st.fields = st.fields.filter((x) => x !== f);
@@ -4677,16 +4672,14 @@ renderStatic();
 const { st, F, build, esc, $, v } = window.JA;
 const JA = window.JA;
 const CERTS = {
-  gj: ["컴퓨터활용능력 2급", "ITQ", "국내여행안내사", "호텔서비스사", "조주기능사", "TOEIC", "한국사능력검정시험"],
-  gjit: ["조주기능사", "제과기능사", "바리스타 (민간자격)", "호텔서비스사", "컴퓨터활용능력 2급", "ITQ", "TOEIC", "한국사능력검정시험"],
+  gj: ["컴퓨터활용능력 2급", "ITQ", "호텔서비스사", "조주기능사", "제과기능사", "바리스타 (민간자격)", "국내여행안내사", "TOEIC", "한국사능력검정시험"],
   sw: ["정보처리기능사", "컴퓨터그래픽스운용기능사", "웹디자인개발기능사", "ITQ", "GTQ", "컴퓨터활용능력 2급", "한국사능력검정시험"],
   hb: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "전산회계 2급", "FAT 2급", "정보처리기능사", "한국사능력검정시험"],
   etc: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "GTQ", "한국사능력검정시험"],
   open: ["컴퓨터활용능력 2급", "워드프로세서", "ITQ", "GTQ", "한국사능력검정시험"],
 };
 const EX = {
-  gj: { job: "회의기획", biz: "컨벤션 회사(PCO)" },
-  gjit: { job: "객실관리", biz: "호텔" },
+  gj: { job: "객실관리", biz: "호텔" },
   sw: { job: "응용SW엔지니어링", biz: "앱·웹 개발 회사" },
   hb: { job: "사무행정", biz: "공기업·공공기관" },
   etc: { job: "사무행정", biz: "중소·중견기업 사무실" },
@@ -5122,16 +5115,16 @@ const JA = window.JA;
 const { st, esc, $ } = JA;
 /* 3회차 사전 설문(21명) 응답 경향을 바탕으로 만든 가상 학생. 실제 학생 개인이 드러나지 않게 일반화함 */
 const PERSONAS = [
-  { id: "t1", name: "컨벤션관광과 · 아직 모름", why: "희망 분야 '아직 모름'이 21명 중 10명. 가장 큰 고민도 '어떤 경험을 써야 할지 모르겠다'(10명)",
+  { id: "t1", major: "컨벤션관광과", name: "컨벤션관광과 · 아직 모름", why: "희망 분야 '아직 모름'이 21명 중 10명. 가장 큰 고민도 '어떤 경험을 써야 할지 모르겠다'(10명)",
     sid: "gj", mode: "none", fields: [], exp: { 동아리: "학생회" }, job: "",
     answers: [["좋아하는 것", "사람들 만나는 거요. 학교 행사 때 진행 도와주는 게 재밌었어요."], ["잘했던 경험", "학생회에서 축제 부스 안내를 맡았는데 길 알려 주는 건 잘했어요."], ["혼자/함께", "같이 하는 게 좋아요. 혼자 오래 앉아 있는 건 힘들어요."], ["사람·물건·데이터", "사람이요. 숫자는 좀 자신 없어요."], ["일하고 싶은 장소", "밝고 사람 많은 곳이요. 호텔이나 행사장 같은 데요."]],
     pick: ["접객서비스", "호텔·리조트"] },
-  { id: "t2", name: "호텔관광과 · 호텔에 가고 싶음", why: "호텔관광과·관광과 학생이 많고, 식음료 실습 경험을 적은 학생이 여럿 있었음",
-    sid: "gjit", mode: "field", fields: ["호텔·리조트"], exp: { 실습: "식음료 실습 (음료·칵테일 만들기)" }, job: "",
+  { id: "t2", major: "호텔관광과", name: "호텔관광과 · 호텔에 가고 싶음", why: "호텔관광과·관광과 학생이 많고, 식음료 실습 경험을 적은 학생이 여럿 있었음",
+    sid: "gj", mode: "field", fields: ["호텔·리조트"], exp: { 실습: "식음료 실습 (음료·칵테일 만들기)" }, job: "",
     answers: [["직무 중 끌리는 것", "결혼식이나 행사 준비하는 연회가 제일 궁금해요."], ["걱정되는 점", "서서 오래 일하는 거랑 주말 근무가 걱정돼요."], ["손님 응대", "식음료 실습 때 손님 역할 친구들한테 음료 설명하는 건 재밌었어요."]],
     pick: ["연회관리", "호텔"] },
-  { id: "t3", name: "호텔관광과 · 커피·음료 직무를 정함", why: "경험란에 제과 실기 자격증, 식음료 동아리·실습이 나왔음",
-    sid: "gjit", mode: "job", fields: [], exp: { 자격증: "바리스타 2급", 동아리: "식음료 동아리" }, job: "커피관리, 바텐더",
+  { id: "t3", major: "호텔관광과", name: "호텔관광과 · 커피·음료 직무를 정함", why: "경험란에 제과 실기 자격증, 식음료 동아리·실습이 나왔음",
+    sid: "gj", mode: "job", fields: [], exp: { 자격증: "바리스타 2급", 동아리: "식음료 동아리" }, job: "커피관리, 바텐더",
     answers: [["왜 이 직무?", "음료 만드는 게 재밌고, 손님이 맛있다고 하면 기분이 좋아요."], ["더 궁금한 점", "호텔 라운지랑 동네 카페는 하는 일이 다른지 궁금해요."]],
     pick: ["커피관리", "호텔 카페, 레스토랑"] },
   { id: "t4", star: 1, major: "IT경영과", name: "IT경영 · 대기업 생산·기술직 (람람람 시연)", why: "⭐ 2회차와 같은 람람람 시연 흐름(편의점 알바 → 품질관리 → CJ제일제당). 진성여고 IT경영과로 가정",
@@ -5146,15 +5139,15 @@ const PERSONAS = [
     sid: "open", mode: "none", fields: ["문화·예술·디자인·방송"], exp: { 동아리: "방송반" }, job: "",
     answers: [["좋아하는 것", "영상 편집이나 카드뉴스 만드는 거요. 방송반에서 행사 영상 자막 넣었어요."], ["잘했던 경험", "학교 축제 홍보 포스터를 만들었는데 친구들이 잘 만들었다고 했어요."], ["혼자/함께", "혼자 집중해서 만드는 게 좋아요. 그래도 의견 듣는 건 괜찮아요."], ["사람·물건·데이터", "컴퓨터로 뭘 만드는 거요."], ["일하고 싶은 장소", "사무실이나 스튜디오요."]],
     pick: ["시각디자인", "디자인 회사"] },
-  { id: "t7", name: "컨벤션관광과 · 진학을 고민 중", why: "21명 중 14명이 졸업 후 '진학'. 진학해도 직무를 알면 학과 고르기·면접에 쓸 수 있음",
+  { id: "t7", major: "컨벤션관광과", name: "컨벤션관광과 · 진학을 고민 중", why: "21명 중 14명이 졸업 후 '진학'. 진학해도 직무를 알면 학과 고르기·면접에 쓸 수 있음",
     sid: "gj", mode: "field", fields: ["행사·전시"], exp: { 동아리: "학교 동아리 행사 진행" }, job: "",
     answers: [["직무 중 끌리는 것", "킨텍스 같은 데서 큰 행사 여는 거요. 근데 대학을 먼저 가고 싶어요."], ["잘했던 경험", "동아리 행사 때 순서표 만들고 진행을 맡았어요."], ["진학", "관광이나 컨벤션 관련 학과를 생각하고 있어요."]],
     pick: ["회의기획", "컨벤션 회사(PCO)"] },
-  { id: "t8", star: 1, name: "관광과 · 아직 모름 (경험도 잘 모르겠음)", why: "⭐ 관광 시연용: '어떤 경험을 써야 할지 모르겠다'가 가장 많은 고민. 경험란이 '동아리' 한 단어인 경우",
+  { id: "t8", major: "관광과", star: 1, name: "관광과 · 아직 모름 (경험도 잘 모르겠음)", why: "⭐ 관광 시연용: '어떤 경험을 써야 할지 모르겠다'가 가장 많은 고민. 경험란이 '동아리' 한 단어인 경우",
     sid: "gj", mode: "none", fields: [], exp: {}, job: "",
     answers: [["좋아하는 것", "여행 영상 보는 거랑 맛집 찾아다니는 거요."], ["잘했던 경험", "딱히 없는 것 같아요. 동아리에서 행사 때 손님 안내는 해 봤어요."], ["혼자/함께", "같이 하는 게 좋아요."], ["사람·물건·데이터", "사람이요. 처음 보는 사람한테 설명하는 건 괜찮아요."], ["일하고 싶은 장소", "리조트나 호텔이요. 여행지에서 일해 보고 싶어요."]],
     pick: ["객실관리", "리조트"] },
-  { id: "t9", name: "컨벤션관광과 · 공기업에 가고 싶음", why: "공기업·공공기관 희망 4명. 학교에 공기업·공무원 준비반(커리어하이반)이 있음",
+  { id: "t9", major: "컨벤션관광과", name: "컨벤션관광과 · 공기업에 가고 싶음", why: "공기업·공공기관 희망 4명. 학교에 공기업·공무원 준비반(커리어하이반)이 있음",
     sid: "gj", mode: "field", fields: ["공기업·공공기관"], exp: { 봉사: "꾸준한 학교 봉사활동" }, job: "",
     answers: [["직무 중 끌리는 것", "사무행정이요. 관광 쪽 공기업도 있는지 궁금해요."], ["걱정되는 점", "필기시험이 있다고 해서 걱정돼요."], ["고객 응대", "봉사활동 때 어르신들 안내는 해 봤어요."]],
     pick: ["사무행정", "관광 공기업·공공기관"] },
@@ -5190,11 +5183,11 @@ render();
 const JA = window.JA;
 const { st, esc, $ } = JA;
 const P2 = [
-  { id: "u1", ad: 0, exp: { 동아리: "학생회" }, name: "PART 1 ① 컨벤션관광과 · 아직 모름 → 접객서비스", sid: "gj", job: "접객서비스", biz: "호텔·리조트", plan: "아직 모름",
+  { id: "u1", major: "컨벤션관광과", ad: 0, exp: { 동아리: "학생회" }, name: "PART 1 ① 컨벤션관광과 · 아직 모름 → 접객서비스", sid: "gj", job: "접객서비스", biz: "호텔·리조트", plan: "아직 모름",
     certs: { "컴퓨터활용능력 2급": "있음" }, other: "", region: "경기 고양", wants: ["우리 지역 회사"] },
-  { id: "u2", ad: 0, exp: { 실습: "식음료 실습 (음료·칵테일 만들기)" }, name: "PART 1 ② 호텔관광과 · 호텔에 가고 싶음 → 연회관리", sid: "gjit", job: "연회관리", biz: "호텔", plan: "바로 취업",
+  { id: "u2", major: "호텔관광과", ad: 0, exp: { 실습: "식음료 실습 (음료·칵테일 만들기)" }, name: "PART 1 ② 호텔관광과 · 호텔에 가고 싶음 → 연회관리", sid: "gj", job: "연회관리", biz: "호텔", plan: "바로 취업",
     certs: { "컴퓨터활용능력 2급": "있음", "ITQ": "있음" }, other: "", region: "서울·경기", wants: ["대기업·중견기업 고졸 채용"] },
-  { id: "u3", ad: 0, exp: { 자격증: "바리스타 2급", 동아리: "식음료 동아리" }, name: "PART 1 ③ 호텔관광과 · 커피·음료 직무 → 커피관리", sid: "gjit", job: "커피관리", biz: "호텔 카페, 레스토랑", plan: "취업 후 진학",
+  { id: "u3", major: "호텔관광과", ad: 0, exp: { 자격증: "바리스타 2급", 동아리: "식음료 동아리" }, name: "PART 1 ③ 호텔관광과 · 커피·음료 직무 → 커피관리", sid: "gj", job: "커피관리", biz: "호텔 카페, 레스토랑", plan: "취업 후 진학",
     certs: { "바리스타 (민간자격)": "있음" }, other: "조주기능사 (준비 중)", region: "상관없음", wants: ["우리 지역 회사", "작아도 탄탄한 강소기업"] },
   { id: "u4", ad: 1, major: "IT경영과", exp: { 아르바이트: "편의점 주말 근무" }, star: 1, name: "PART 1 ② IT경영 · 대기업 생산·기술직 → 품질관리(QC) (람람람 시연)", sid: "hb", job: "품질관리(QC)·제품 검사원", biz: "제조 대기업", plan: "바로 취업",
     certs: { "컴퓨터활용능력 2급": "있음", "ITQ": "있음" }, other: "", region: "상관없음", wants: ["대기업·중견기업 고졸 채용"] },
@@ -5202,11 +5195,11 @@ const P2 = [
     certs: {}, other: "정보처리기능사 (준비 중)", region: "세종·대전", wants: ["작아도 탄탄한 강소기업", "공기업·공공기관 고졸 채용"] },
   { id: "u6", exp: { 동아리: "방송반 행사 영상 편집" }, name: "PART 1 ① 학과와 상관없이 · 디자인 → 영상편집", sid: "open", job: "영상편집", biz: "방송·영상 제작사", plan: "아직 모름",
     certs: { "ITQ": "있음", "GTQ": "있음" }, other: "", region: "서울·경기", wants: ["작아도 탄탄한 강소기업"] },
-  { id: "u7", ad: 2, exp: { 동아리: "학교 동아리 행사 진행" }, name: "PART 1 ② 컨벤션관광과 · 진학을 고민 중 → 회의기획", sid: "gj", job: "회의기획", biz: "컨벤션 회사(PCO)", plan: "진학",
+  { id: "u7", major: "컨벤션관광과", ad: 2, exp: { 동아리: "학교 동아리 행사 진행" }, name: "PART 1 ② 컨벤션관광과 · 진학을 고민 중 → 회의기획", sid: "gj", job: "회의기획", biz: "컨벤션 회사(PCO)", plan: "진학",
     certs: { "컴퓨터활용능력 2급": "있음" }, other: "", region: "경기 고양", wants: ["우리 지역 회사"] },
-  { id: "u8", ad: 1, star: 1, exp: {}, name: "PART 1 ① 관광과 · 아직 모름 (경험도 잘 모르겠음) → 객실관리", sid: "gj", job: "객실관리", biz: "리조트", plan: "아직 모름",
+  { id: "u8", major: "관광과", ad: 1, star: 1, exp: {}, name: "PART 1 ① 관광과 · 아직 모름 (경험도 잘 모르겠음) → 객실관리", sid: "gj", job: "객실관리", biz: "리조트", plan: "아직 모름",
     certs: {}, other: "컴퓨터활용능력 2급 (준비 중)", region: "상관없음", wants: ["대기업·중견기업 고졸 채용"] },
-  { id: "u9", ad: 3, exp: { 봉사: "꾸준한 학교 봉사활동" }, name: "PART 1 ② 컨벤션관광과 · 공기업에 가고 싶음 → 사무행정", sid: "gj", job: "사무행정", biz: "관광 공기업·공공기관", plan: "취업 후 진학",
+  { id: "u9", major: "컨벤션관광과", ad: 3, exp: { 봉사: "꾸준한 학교 봉사활동" }, name: "PART 1 ② 컨벤션관광과 · 공기업에 가고 싶음 → 사무행정", sid: "gj", job: "사무행정", biz: "관광 공기업·공공기관", plan: "취업 후 진학",
     certs: { "컴퓨터활용능력 2급": "있음" }, other: "", region: "서울·경기", wants: ["공기업·공공기관 고졸 채용"] },
 ];
 const TODOS = ["12월까지 큐넷에서 ★ 자격증 시험 일정 확인하기", "1월까지 ★ 자격증 필기 원서 접수하기", "3월까지 고용24에 관심 공고 3개 저장하기"];
