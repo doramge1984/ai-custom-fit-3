@@ -2294,7 +2294,7 @@ details.tpdet{margin-bottom:3em!important}
       <div class="bench">
         <div class="left">
           <div class="pick"><h4>어떤 자격증?</h4>
-            <p class="note" style="margin:0 0 .3rem">💡 안 골라도 돼요. 그냥 복사하면 AI 표에서 <b>★로 추천한 자격증</b>을 알아봐요</p>
+            <p class="note" style="margin:0 0 .3rem">💡 안 골라도 돼요. 그냥 복사하면 AI 표에서 <b>★로 추천한 자격증을 모두</b> 하나씩 알아봐요. 하나만 깊게 보고 싶으면 아래에서 골라요</p>
             <div class="tabs" id="cFollowPick"></div>
             <div class="inputs"><label class="field">목록에 없으면 직접 쓰기<input id="cFollow" placeholder="예: 호텔서비스사"></label></div>
           </div>
@@ -4846,7 +4846,7 @@ const certUrl = (q) => /기능사$|호텔서비스사|국내여행안내사|관�
   : /바리스타/.test(q) ? "https://www.pqi.or.kr/indexMain.do"
   : "https://search.naver.com/search.naver?query=" + encodeURIComponent(q + " 자격증");
 const followName = () => v("cFollow") || st.follow || "";
-const PFOLLOW = () => [followName() ? F(followName(), "자격증 이름") : { v: "위 표에서 ★로 추천한", cls: "qblue" }, " 자격증의 ", { v: "시험 과목, 응시 자격과 접수할 때 필요한 서류, 그리고 특성화고 학생 맞춤 공부 방법을 자세히 알려 줘.", cls: "qblue" }, "\n",
+const PFOLLOW = () => [followName() ? F(followName(), "자격증 이름") : { v: "위 표에서 ★로 추천한 자격증이 여러 개면 모두, 자격증마다 따로 나눠서 각", cls: "qblue" }, " 자격증의 ", { v: "시험 과목, 응시 자격과 접수할 때 필요한 서류, 그리고 특성화고 학생 맞춤 공부 방법을 자세히 알려 줘.", cls: "qblue" }, "\n",
   "\n",
   "1. 시험 과목: 필기와 실기를 나눠서 표로 (과목 / 무엇을 보는지 / 시험 방식)\n",
   "2. 응시 자격과 서류: 고등학생이 응시할 수 있는지, 접수할 때 필요한 것\n",
